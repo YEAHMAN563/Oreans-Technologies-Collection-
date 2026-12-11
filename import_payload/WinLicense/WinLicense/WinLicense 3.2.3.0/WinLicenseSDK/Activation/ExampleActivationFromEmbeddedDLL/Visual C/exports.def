@@ -1,0 +1,4 @@
+LIBRARY ActivationDLL
+
+EXPORTS
+    _ActivationHandler=_ActivationHandler@20

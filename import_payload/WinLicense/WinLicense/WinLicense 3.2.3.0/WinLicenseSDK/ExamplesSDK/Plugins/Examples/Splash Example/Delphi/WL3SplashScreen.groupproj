@@ -1,0 +1,48 @@
+﻿<Project xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+    <PropertyGroup>
+        <ProjectGuid>{FD21CBE6-56BC-459F-B8D1-AF639B8F5A7C}</ProjectGuid>
+    </PropertyGroup>
+    <ItemGroup>
+        <Projects Include="WL3SplashScreenPlugin.dproj">
+            <Dependencies/>
+        </Projects>
+        <Projects Include="WL3SplashScreenDebugApp.dproj">
+            <Dependencies/>
+        </Projects>
+    </ItemGroup>
+    <ProjectExtensions>
+        <Borland.Personality>Default.Personality.12</Borland.Personality>
+        <Borland.ProjectType/>
+        <BorlandProject>
+            <Default.Personality/>
+        </BorlandProject>
+    </ProjectExtensions>
+    <Target Name="WL3SplashScreenPlugin">
+        <MSBuild Projects="WL3SplashScreenPlugin.dproj"/>
+    </Target>
+    <Target Name="WL3SplashScreenPlugin:Clean">
+        <MSBuild Projects="WL3SplashScreenPlugin.dproj" Targets="Clean"/>
+    </Target>
+    <Target Name="WL3SplashScreenPlugin:Make">
+        <MSBuild Projects="WL3SplashScreenPlugin.dproj" Targets="Make"/>
+    </Target>
+    <Target Name="WL3SplashScreenDebugApp">
+        <MSBuild Projects="WL3SplashScreenDebugApp.dproj"/>
+    </Target>
+    <Target Name="WL3SplashScreenDebugApp:Clean">
+        <MSBuild Projects="WL3SplashScreenDebugApp.dproj" Targets="Clean"/>
+    </Target>
+    <Target Name="WL3SplashScreenDebugApp:Make">
+        <MSBuild Projects="WL3SplashScreenDebugApp.dproj" Targets="Make"/>
+    </Target>
+    <Target Name="Build">
+        <CallTarget Targets="WL3SplashScreenPlugin;WL3SplashScreenDebugApp"/>
+    </Target>
+    <Target Name="Clean">
+        <CallTarget Targets="WL3SplashScreenPlugin:Clean;WL3SplashScreenDebugApp:Clean"/>
+    </Target>
+    <Target Name="Make">
+        <CallTarget Targets="WL3SplashScreenPlugin:Make;WL3SplashScreenDebugApp:Make"/>
+    </Target>
+    <Import Project="$(BDS)\Bin\CodeGear.Group.Targets" Condition="Exists('$(BDS)\Bin\CodeGear.Group.Targets')"/>
+</Project>
