@@ -35,8 +35,8 @@ jobs:
 
       - name: Download, validate, and extract release assets
         env:
-          GH_TOKEN: \${{ github.token }}
-          REPO: \${{ github.repository }}
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
         run: |
           python - <<'PY'
           import os, re, stat, json, hashlib, urllib.request, zipfile
@@ -122,6 +122,7 @@ jobs:
           bad=set()
           for f in findings:
             name=f.get("File","").replace("\\","/")
+            if name.startswith("import_payload/"): name=name[len("import_payload/"):]
             if name: bad.add(name)
             r["skipped"].append(f"credential scan: {name or 'unknown file'} (rule: {f.get('RuleID','unknown')})")
           for rel in list(r["added"]):
@@ -166,7 +167,7 @@ jobs:
 
       - name: Commit and open pull request
         env:
-          GH_TOKEN: \${{ github.token }}
+          GH_TOKEN: ${{ github.token }}
           BRANCH: import/release-assets-v0.0.1
         run: |
           python - <<'PY'
