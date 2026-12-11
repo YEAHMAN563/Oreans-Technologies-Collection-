@@ -1,0 +1,32 @@
+/*********************************************************/
+/* Machine: CISC32 (deprecated)                         
+/*                                                      
+/* (c) 2014 Oreans Technologies                         
+/*********************************************************/
+
+[Main Machine Info]
+
+Name = (deprecated)
+MachineId =  0x00000100
+MachineSignature = 0x986E42D6
+ProductSupport = WinLicense, Themida
+FileVersionEncoded = 0x12872829
+HardwareEncryption = Not available
+
+
+[Main Machine Architecture]
+
+Name = CISC32
+Bits = 32
+MaxCPUs = 8
+Emulates = IA32
+
+
+[Main Machine Stats]
+
+MemoryUsage = 70 KB
+Speed = 60
+Complexity = 30
+ScoreMultiplier = 1
+
+

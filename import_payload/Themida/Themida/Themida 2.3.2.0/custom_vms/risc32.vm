@@ -1,0 +1,31 @@
+/*********************************************************/
+/* Machine: RISC32 (deprecated)                          
+/*                                                       
+/* (c) 2014 Oreans Technologies                          
+/*********************************************************/
+
+[Main Machine Info]
+
+Name = (deprecated)
+MachineId =  0x00000200
+MachineSignature = 0x1ADCC45F
+ProductSupport = WinLicense, Themida
+FileVersionEncoded = 0x12872829
+HardwareEncryption = Not available
+
+
+[Main Machine Architecture]
+
+Name = RISC32
+Bits = 32
+MaxCPUs = 1
+Emulates = IA32
+
+
+[Main Machine Stats]
+
+MemoryUsage = 1000 KB
+Speed = 15
+Complexity = 40
+ScoreMultiplier = 1
+
